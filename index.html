@@ -106,7 +106,7 @@ const portfolioData={
   filters:['All','Branding','UI-UX','Poster','3D','Film'],
   projects:[
     {title:'Movie Posters & Ads',category:'Poster',label:'Computation & Media · Semester 03',thumbnail:'movie-posters.jpg',images:Array.from({length:10},(_,i)=>`MOVIE${i+1}.PNG`),description:'A set of movie posters and advertisements focused on visual storytelling and communicating a mood quickly.'},
-    {title:'Blender Mango',category:'3D',label:'3D Project · Semester 04',thumbnail:'blender-mango.png',images:['blender-mango-1.png', 'blender-mango-2.png'],description:'A 3D modelling experiment focused on shape, materials, lighting and rendering. Role: 3D modelling and scene design. Tools: Blender. Outcome: a rendered mango model.'},
+    {title:'Blender Mango',category:'3D',label:'3D Project · Semester 04',thumbnail:'blender-mango.png',images:['blender-mango-1.png','blender-mango-2.png'],description:'A 3D modelling experiment focused on shape, materials, lighting and rendering. Role: 3D modelling and scene design. Tools: Blender. Outcome: a rendered mango model.'},
     {title:'POPPY',category:'Branding',label:'Branding Project · Semester 03',thumbnail:'poppy.png',images:Array.from({length:10},(_,i)=>`poppy${i+1}.png`),description:'A visual identity project exploring a distinctive brand look and feel.'},
     {title:'Hello Campus',category:'UI-UX',label:'Design Thinking · Semester 03',thumbnail:'hello-campus.jpg',images:['hello-campus-1.png','hello-campus-2.png','hello-campus-3.png'],description:'A student-focused concept designed to make campus information easier to discover.'},
     {title:'Y2KYO',category:'Branding',label:'Phone Case Brand · Coming Soon',thumbnail:'y2kyo.jpg',images:['Y2KYO.PNG'],description:'An upcoming phone case brand inspired by Y2K style. More details and designs coming soon.'},
@@ -116,7 +116,7 @@ const portfolioData={
     {organization:'NGO',role:'Graphic Design & Community Service',details:'Posters and community-focused visuals',images:Array.from({length:10},(_,i)=>`jd${i+1}.PNG`),description:'Poster design and visual communication supporting community activities.'},
     {organization:'Sri Sri Banquet Halls',role:'Social Media & Design',details:'Posters, social content and reel edits',images:['srisri-1.png','srisri-2.png','srisri-3.png','srisri-4.png'],description:'Promotional content for social media, including posters and short-form video edits.'},
     {organization:'Kore.ai',role:'UI/UX',details:'Digital product and interface design',images:['koreai-1.png','koreai-2.png','koreai-3.png'],description:'UI/UX work focused on digital product experiences.'},
-    {organization:'7 Screens',role:'Design Head',details:'Merchandise, posters and visual design',images:['7screens-1.png','7screens-2.png','7screens-3.png' , '7screens-4.png','7screens-5.png'],description:'Design work for merchandise, posters and event visuals.'},
+    {organization:'7 Screens',role:'Design Head',details:'Merchandise, posters and visual design',images:['7screens-1.png','7screens-2.png','7screens-3.png','7screens-4.png','7screens-5.png'],description:'Design work for merchandise, posters and event visuals.'},
     {organization:'Erudite',role:'Design Head',details:'Posters',images:['erudite1.png','erudite2.png','erudite3.png'],description:'Design Head at Erudite.'}
   ]
 };
@@ -147,8 +147,8 @@ function renderProjects(){
   projectsGrid.innerHTML='';
   visible.forEach(project=>{
     const button=document.createElement('button');button.type='button';button.className='project';button.setAttribute('aria-label','View '+project.title);
-    const coverImages=project.images&&project.images.length?project.images.slice(0,3):[project.thumbnail].filter(Boolean);
-    const imageMarkup=coverImages.map((src,index)=>`<img src="${escapeHtml(src)}" alt="${escapeHtml(project.title)} preview ${index+1}" loading="lazy">`).join('');
+    const coverImages=project.images&&project.images.length?project.images.slice(0,2):[project.thumbnail].filter(Boolean);
+    const imageMarkup=coverImages.map((src,index)=>`<img src="${escapeHtml(src)}" alt="${escapeHtml(project.title)} preview ${index+1}" loading="lazy" decoding="async">`).join('');
     button.innerHTML=`<div class="project-image">${imageMarkup}</div><div class="project-name">${escapeHtml(project.title)}</div><div class="project-meta"><span>${escapeHtml(project.category)}</span><span>view work ↗</span></div>`;
     button.querySelectorAll('img').forEach(image=>setImageWithFallback(image,image.getAttribute('src'),()=>image.remove()));
     button.addEventListener('click',()=>openProject(project.title,project.label,project.description,project.images));projectsGrid.appendChild(button);
@@ -158,8 +158,8 @@ function renderExperience(){
   experienceList.innerHTML='';
   portfolioData.experience.forEach(item=>{
     const row=document.createElement('article');row.className='exp-card';
-    const previewImages=item.images&&item.images.length?item.images.slice(0,3):[];
-    const preview=previewImages.length?`<div class="exp-thumb">${previewImages.map((src,index)=>`<img src="${escapeHtml(src)}" alt="${escapeHtml(item.organization)} design preview ${index+1}" loading="lazy">`).join('')}</div>`:`<div class="exp-thumb"><span>${escapeHtml(item.organization)}</span></div>`;
+    const previewImages=item.images&&item.images.length?item.images.slice(0,2):[];
+    const preview=previewImages.length?`<div class="exp-thumb">${previewImages.map((src,index)=>`<img src="${escapeHtml(src)}" alt="${escapeHtml(item.organization)} design preview ${index+1}" loading="lazy" decoding="async">`).join('')}</div>`:`<div class="exp-thumb"><span>${escapeHtml(item.organization)}</span></div>`;
     row.innerHTML=`${preview}<div class="exp-card-bottom"><div class="exp-info"><h3>${escapeHtml(item.organization)}</h3><div class="exp-role">${escapeHtml(item.role)}</div><div class="exp-desc">${escapeHtml(item.details)}</div></div><button class="view-work" type="button">view work ↗</button></div>`;
     row.querySelectorAll('.exp-thumb img').forEach(image=>setImageWithFallback(image,image.getAttribute('src'),()=>image.remove()));
     row.querySelector('button').addEventListener('click',()=>openProject(item.organization,item.role+' · '+item.details,item.description,item.images));experienceList.appendChild(row);
